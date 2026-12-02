@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Prediction Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h2>🏭 AI Factory</h2>
+
+        <a href="/dashboard">🏠 Dashboard</a>
+        <a href="/add_machine">⚙ Machines</a>
+        <a href="/analytics">📊 Analytics</a>
+        <a href="/prediction" class="active">🤖 AI Prediction</a>
+        <a href="#">🚨 Alerts</a>
+
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <!-- Header -->
+        <div class="header">
+
+            <div>
+                <h1>🤖 AI Prediction Dashboard</h1>
+                <p>Welcome, {{ username }}</p>
+            </div>
+
+            <a href="/logout" class="logout">
+                Logout
+            </a>
+
+        </div>
+
+        <!-- Prediction Table -->
+        <div class="box">
+
+            <h2>Prediction Results</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Machine</th>
+                        <th>Prediction</th>
+                        <th>Accuracy</th>
+                        <th>Date</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for row in predictions %}
+
+                    <tr>
+
+                        <td>{{ row[0] }}</td>
+
+                        <td>{{ row[1] }}</td>
+
+                        <td>{{ row[2] }}%</td>
+
+                        <td>{{ row[3] }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <br>
+
+        <a href="/dashboard" class="btn-add">
+            ⬅ Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+
+</html>

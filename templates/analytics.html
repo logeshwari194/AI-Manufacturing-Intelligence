@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="main">
+
+    <h1>📊 Sensor Analytics</h1>
+
+    <div class="cards">
+
+        <div class="card blue">
+            <h2>{{ avg_temp }}°C</h2>
+            <p>Average Temperature</p>
+        </div>
+
+        <div class="card green">
+            <h2>{{ avg_vibration }}</h2>
+            <p>Average Vibration</p>
+        </div>
+
+        <div class="card orange">
+            <h2>{{ avg_pressure }}</h2>
+            <p>Average Pressure</p>
+        </div>
+
+    </div>
+
+    <br>
+
+    <a href="/dashboard" class="btn-add">
+        ⬅ Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

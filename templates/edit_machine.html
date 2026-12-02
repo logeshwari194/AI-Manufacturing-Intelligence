@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Machine</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="main">
+
+    <div class="box">
+
+        <h2>✏ Edit Machine</h2>
+
+        <form method="POST" action="/edit_machine/{{ machine[0] }}">
+
+            <label><b>Machine Name</b></label>
+
+            <input
+                type="text"
+                name="machine_name"
+                value="{{ machine[1] }}"
+                required
+            >
+
+            <br><br>
+
+            <label><b>Machine Type</b></label>
+
+            <input
+                type="text"
+                name="machine_type"
+                value="{{ machine[2] }}"
+                required
+            >
+
+            <br><br>
+
+            <label><b>Status</b></label>
+
+            <select name="status">
+
+                <option value="Running"
+                    {% if machine[3]=="Running" %}
+                    selected
+                    {% endif %}
+                >
+                    Running
+                </option>
+
+                <option value="Maintenance"
+                    {% if machine[3]=="Maintenance" %}
+                    selected
+                    {% endif %}
+                >
+                    Maintenance
+                </option>
+
+            </select>
+
+            <br><br>
+
+            <button type="submit" class="btn-add">
+                💾 Update Machine
+            </button>
+
+            <a href="/dashboard" class="btn-delete">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

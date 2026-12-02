@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Machine</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="main">
+
+    <div class="box">
+
+        <h2>➕ Add New Machine</h2>
+
+           <form method="POST" enctype="multipart/form-data">
+
+            <label>Machine Name</label><br><br>
+
+            <input
+                type="text"
+                name="machine_name"
+                placeholder="Enter Machine Name"
+                required
+            >
+
+            <br><br>
+
+            <label>Machine Type</label><br><br>
+
+            <input
+                type="text"
+                name="machine_type"
+                placeholder="Enter Machine Type"
+                required
+            >
+
+            <br><br>
+
+            <label>Status</label><br><br>
+
+            <select name="status" required>
+
+                <option value="Running">Running</option>
+
+                <option value="Maintenance">Maintenance</option>
+
+            </select>
+
+            <br><br>
+
+             <br><br>
+
+               <label>Machine Image</label><br><br>
+
+                 <input
+                   type="file"
+                   name="image"
+                   accept="image/*"
+                    required
+                >
+
+             <br><br>
+
+            <button type="submit" class="btn-add">
+                Save Machine
+            </button>
+
+            <a href="/dashboard" class="btn-add">
+                ⬅ Back
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
